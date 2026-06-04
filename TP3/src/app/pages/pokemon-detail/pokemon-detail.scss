@@ -1,0 +1,197 @@
+.back-btn {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--blue);
+}
+
+.fiche {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--card);
+}
+
+.fiche-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(90deg, var(--red) 0%, var(--red-dark) 100%);
+  color: #fff;
+  border-bottom: 3px solid var(--ink);
+}
+
+.fiche-name {
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.fiche-head .page-tag {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.type-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.type-badge {
+  text-transform: capitalize;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+
+  &[data-type='normal'] { background: #a8a878; color: #fff; }
+  &[data-type='fire'] { background: #f08030; color: #fff; }
+  &[data-type='water'] { background: #6890f0; color: #fff; }
+  &[data-type='electric'] { background: #f8d030; color: #1a2b3c; }
+  &[data-type='grass'] { background: #78c850; color: #fff; }
+  &[data-type='ice'] { background: #98d8d8; color: #1a2b3c; }
+  &[data-type='fighting'] { background: #c03028; color: #fff; }
+  &[data-type='poison'] { background: #a040a0; color: #fff; }
+  &[data-type='ground'] { background: #e0c068; color: #1a2b3c; }
+  &[data-type='flying'] { background: #a890f0; color: #fff; }
+  &[data-type='psychic'] { background: #f85888; color: #fff; }
+  &[data-type='bug'] { background: #a8b820; color: #fff; }
+  &[data-type='rock'] { background: #b8a038; color: #fff; }
+  &[data-type='ghost'] { background: #705898; color: #fff; }
+  &[data-type='dragon'] { background: #7038f8; color: #fff; }
+  &[data-type='dark'] { background: #705848; color: #fff; }
+  &[data-type='steel'] { background: #b8b8d0; color: #1a2b3c; }
+  &[data-type='fairy'] { background: #ee99ac; color: #1a2b3c; }
+}
+
+.btn-fav {
+  background: #fff;
+  color: var(--ink);
+  white-space: nowrap;
+
+  &.is-fav {
+    background: var(--yellow);
+  }
+}
+
+.fiche-body {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.fiche-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #eef4fa;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+
+  img {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+}
+
+.measures {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+
+  li {
+    padding: 0.75rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--screen);
+
+    span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    strong {
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+  }
+}
+
+.stats-label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 90px 1fr 2.25rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.stat-key {
+  text-transform: capitalize;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.stat-track {
+  height: 12px;
+  background: var(--line);
+  border: 1px solid var(--ink-light);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), #5ba3e8);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.stat-num {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: right;
+  color: var(--blue);
+}
+
+@media (max-width: 700px) {
+  .fiche-body {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-fav {
+    width: 100%;
+  }
+}

@@ -1,0 +1,31 @@
+.fav-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fav-remove {
+  width: 100%;
+  padding: 0.45rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--line);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: #fecaca;
+    color: var(--red-dark);
+  }
+}
+
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Tuiles partagées avec la liste — import visuel via classes globales poke-tile */

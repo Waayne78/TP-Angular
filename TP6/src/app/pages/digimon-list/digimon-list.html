@@ -1,0 +1,93 @@
+<section class="catalogue">
+  <header class="catalogue-head">
+    <h2 class="catalogue-title">Registre Digimon</h2>
+    <p class="catalogue-desc">Recherche et pagination via requêtes GraphQL.</p>
+  </header>
+
+  <form class="search-form panel" (submit)="$event.preventDefault(); rechercher()">
+    <label class="search-label" for="q">Requête</label>
+    <div class="search-row">
+      <input
+        id="q"
+        class="search-input"
+        [(ngModel)]="recherche"
+        name="q"
+        placeholder="Nom du Digimon…"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn-primary">Rechercher</button>
+    </div>
+  </form>
+
+  @if (loading()) {
+    <div class="state-box" role="status">
+      <div class="loader-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p>Synchronisation GraphQL…</p>
+    </div>
+  } @else if (error()) {
+    <div class="state-box state-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="btn btn-outline" (click)="charger()">Réessayer</button>
+    </div>
+  } @else if (page(); as p) {
+    <p class="results-meta">
+      <span class="mono">{{ nombreAffiche() }}</span> entrée(s)
+      @if (recherche) {
+        — filtre « {{ recherche }} »
+      }
+    </p>
+
+    @if (p.items.length === 0) {
+      <div class="state-box">
+        <p>Aucun Digimon trouvé.</p>
+      </div>
+    } @else {
+      <div class="digimon-grid">
+        @for (d of p.items; track d.id) {
+          <article class="digimon-card">
+            <a class="card-link" [routerLink]="['/digimon', d.id]">
+              <span class="card-id">#{{ d.id }}</span>
+              <div class="card-img">
+                <img [src]="d.image" [alt]="d.name" loading="lazy" />
+              </div>
+              <h3 class="card-name">{{ d.name }}</h3>
+            </a>
+            <button
+              type="button"
+              class="fav-toggle"
+              [class.is-fav]="favoris.estFavori(d.id)"
+              [attr.aria-label]="favoris.estFavori(d.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+              (click)="favoris.toggle(d)"
+            >
+              {{ favoris.estFavori(d.id) ? '★' : '☆' }}
+            </button>
+          </article>
+        }
+      </div>
+    }
+
+    <nav class="pager panel" aria-label="Pagination">
+      <button
+        type="button"
+        class="btn btn-outline"
+        (click)="pagePrecedente()"
+        [disabled]="pageCourante() === 0"
+      >
+        ← Précédent
+      </button>
+      <span class="pager-info">
+        Page <strong>{{ p.currentPage + 1 }}</strong> / {{ p.totalPages }}
+      </span>
+      <button
+        type="button"
+        class="btn btn-outline"
+        (click)="pageSuivante()"
+        [disabled]="pageCourante() + 1 >= p.totalPages"
+      >
+        Suivant →
+      </button>
+    </nav>
+  }
+</section>

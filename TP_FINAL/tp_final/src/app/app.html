@@ -1,0 +1,80 @@
+<div class="shell" [class.nav-open]="menuOpen()">
+  @if (menuOpen()) {
+    <button
+      type="button"
+      class="backdrop"
+      aria-label="Fermer le menu"
+      (click)="closeMenu()"
+    ></button>
+  }
+
+  <aside class="sidebar" aria-label="Navigation principale">
+    <a routerLink="/dashboard" class="brand" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">Multiverse</span>
+        <span class="brand-sub">Index</span>
+      </span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <span class="nav-group-label">Explorer</span>
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()">
+        <span class="nav-icon" aria-hidden="true">◈</span>
+        Vue d'ensemble
+      </a>
+      <a routerLink="/characters" routerLinkActive="active" (click)="closeMenu()">
+        <span class="nav-icon" aria-hidden="true">◎</span>
+        Personnages
+      </a>
+      <a routerLink="/locations" routerLinkActive="active" (click)="closeMenu()">
+        <span class="nav-icon" aria-hidden="true">◇</span>
+        Dimensions
+      </a>
+      <a routerLink="/episodes" routerLinkActive="active" (click)="closeMenu()">
+        <span class="nav-icon" aria-hidden="true">▣</span>
+        Épisodes
+      </a>
+
+      <span class="nav-group-label">Collection</span>
+      <a routerLink="/favoris" routerLinkActive="active" class="nav-favoris" (click)="closeMenu()">
+        <span class="nav-icon" aria-hidden="true">✦</span>
+        Favoris
+        @if (badgeFavoris()) {
+          <span class="nav-badge">{{ badgeFavoris() }}</span>
+        }
+      </a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+        <span class="nav-icon" aria-hidden="true">✉</span>
+        Contact
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <p>Données via</p>
+      <a href="https://rickandmortyapi.com" target="_blank" rel="noopener noreferrer">
+        rickandmortyapi.com
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="sidebar-nav"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <span class="topbar-title">Rick & Morty — Multiverse Index</span>
+    </header>
+
+    <main class="main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

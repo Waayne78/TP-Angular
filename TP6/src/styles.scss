@@ -1,0 +1,142 @@
+:root {
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --bg: #0d1b2a;
+  --bg-panel: #132238;
+  --bg-card: #1b2d44;
+  --bg-hover: #243a56;
+
+  --text: #e8f1f8;
+  --text-muted: #8ba3bc;
+  --text-dim: #5c7289;
+
+  --orange: #ff6b35;
+  --orange-dim: #cc4f1f;
+  --teal: #2ec4b6;
+  --teal-dim: #1a9a8f;
+  --gold: #ffd166;
+
+  --line: #2a4060;
+  --line-bright: #3d5f82;
+  --glow: 0 0 24px rgba(255, 107, 53, 0.25);
+
+  --radius: 8px;
+  --radius-lg: 14px;
+  --wrap: min(1140px, 100% - 1.5rem);
+  --ease: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    #000 2px,
+    #000 4px
+  );
+}
+
+a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--ease);
+
+  &:hover {
+    color: var(--orange);
+  }
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.btn-primary {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #0d1b2a;
+}
+
+.btn-primary:hover {
+  background: #ff8555;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-outline:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  border-color: var(--teal);
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-gql {
+  background: rgba(46, 196, 182, 0.15);
+  color: var(--teal);
+  border: 1px solid rgba(46, 196, 182, 0.35);
+}
+
+.badge-fav {
+  background: rgba(255, 209, 102, 0.12);
+  color: var(--gold);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+}

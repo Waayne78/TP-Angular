@@ -1,0 +1,70 @@
+<section class="page-block page-liste">
+  <header class="page-head">
+    <span class="page-tag">#001 – 151</span>
+    <h2 class="page-heading">Catalogue</h2>
+    <p class="page-desc">Parcourez les Pokémon de Kanto et ouvrez une fiche pour plus de détails.</p>
+  </header>
+
+  <div class="search-box">
+    <label class="search-label" for="search-pokemon">Rechercher par nom</label>
+    <div class="search-field">
+      <input
+        id="search-pokemon"
+        type="search"
+        class="search-input"
+        placeholder="Ex. pikachu, charmander…"
+        [value]="recherche()"
+        (input)="onSearch($event)"
+      />
+      @if (recherche()) {
+        <button
+          type="button"
+          class="search-clear"
+          (click)="effacerRecherche()"
+          aria-label="Effacer"
+        >
+          ×
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-box" role="status">
+      <div class="loading-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p>Chargement des Pokémon…</p>
+    </div>
+  } @else {
+    <p class="results-line">
+      <strong>{{ nombreAffiche() }}</strong>
+      @if (recherche()) {
+        résultat(s) pour « {{ recherche() }} »
+      } @else {
+        sur {{ total() }} Pokémon
+      }
+    </p>
+
+    @if (filtres().length === 0) {
+      <div class="empty-box">
+        <p>Aucun Pokémon trouvé.</p>
+        <button type="button" class="btn btn-outline" (click)="effacerRecherche()">
+          Réinitialiser
+        </button>
+      </div>
+    } @else {
+      <div class="poke-grid">
+        @for (p of filtres(); track p.id) {
+          <a class="poke-tile" [routerLink]="['/pokemon', p.name]">
+            <span class="poke-id">#{{ p.id | number: '3.0-0' }}</span>
+            <div class="poke-sprite">
+              <img [src]="p.image" [alt]="p.name" loading="lazy" />
+            </div>
+            <span class="poke-label">{{ p.name }}</span>
+          </a>
+        }
+      </div>
+    }
+  }
+</section>

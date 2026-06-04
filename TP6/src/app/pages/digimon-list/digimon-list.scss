@@ -1,0 +1,238 @@
+.catalogue-head {
+  margin-bottom: 1.25rem;
+}
+
+.catalogue-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.catalogue-desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.search-form {
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+
+  &:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: var(--glow);
+  }
+
+  &::placeholder {
+    color: var(--text-dim);
+  }
+}
+
+.results-meta {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+
+  .mono {
+    font-family: var(--font-mono);
+    color: var(--teal);
+    font-weight: 600;
+  }
+}
+
+.digimon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.digimon-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--ease), box-shadow var(--ease);
+
+  &:hover {
+    border-color: var(--orange);
+    box-shadow: var(--glow);
+  }
+}
+
+.card-link {
+  display: block;
+  padding: 0.85rem 0.75rem 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-id {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+.card-img {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0;
+  background: radial-gradient(circle, rgba(46, 196, 182, 0.08) 0%, transparent 70%);
+}
+
+.card-img img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.card-name {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: capitalize;
+  color: var(--text);
+}
+
+.fav-toggle {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-panel);
+  color: var(--text-dim);
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+
+  &:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  &.is-fav {
+    background: rgba(255, 209, 102, 0.15);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.pager-info {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+
+  strong {
+    font-family: var(--font-mono);
+    color: var(--orange);
+  }
+}
+
+.state-box {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+
+  p {
+    margin: 0 0 1rem;
+  }
+}
+
+.state-error {
+  border-color: rgba(255, 107, 53, 0.4);
+  background: rgba(255, 107, 53, 0.06);
+  color: #ffb399;
+}
+
+.loader-bars {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+
+  span {
+    width: 6px;
+    height: 28px;
+    background: var(--teal);
+    border-radius: 2px;
+    animation: bar 0.9s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.1s;
+      background: var(--orange);
+    }
+    &:nth-child(3) {
+      animation-delay: 0.2s;
+      background: var(--gold);
+    }
+    &:nth-child(4) {
+      animation-delay: 0.3s;
+      background: var(--teal);
+    }
+  }
+}
+
+@keyframes bar {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}

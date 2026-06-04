@@ -1,0 +1,48 @@
+<section class="page-block page-favoris">
+  <header class="page-head">
+    <span class="page-tag">Collection</span>
+    <h2 class="page-heading">Mes favoris</h2>
+    <p class="page-desc">
+      @if (favoris.nombre() === 0) {
+        Aucun Pokémon enregistré — ajoutez-en depuis le catalogue.
+      } @else {
+        {{ favoris.nombre() }} Pokémon dans votre liste.
+      }
+    </p>
+  </header>
+
+  @if (loading()) {
+    <div class="loading-box" role="status">
+      <div class="loading-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p>Chargement…</p>
+    </div>
+  } @else if (favorisPokemon().length === 0) {
+    <div class="empty-box">
+      <p>Votre collection est vide.</p>
+      <a routerLink="/" class="btn btn-red">Voir le catalogue</a>
+    </div>
+  } @else {
+    <div class="poke-grid">
+      @for (p of favorisPokemon(); track p.id) {
+        <div class="fav-cell">
+          <a class="poke-tile" [routerLink]="['/pokemon', p.name]">
+            <span class="poke-id">#{{ p.id | number: '3.0-0' }}</span>
+            <div class="poke-sprite">
+              <img [src]="p.image" [alt]="p.name" loading="lazy" />
+            </div>
+            <span class="poke-label">{{ p.name }}</span>
+          </a>
+          <button
+            type="button"
+            class="fav-remove"
+            (click)="favoris.basculer(p.name)"
+          >
+            Retirer
+          </button>
+        </div>
+      }
+    </div>
+  }
+</section>

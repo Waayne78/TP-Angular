@@ -1,0 +1,88 @@
+<section class="fiche-page">
+  <a routerLink="/" class="back-link">← Retour au registre</a>
+
+  @if (loading()) {
+    <div class="state-box" role="status">
+      <div class="loader-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p>Chargement de la fiche…</p>
+    </div>
+  } @else if (digimon(); as d) {
+    <article class="fiche panel">
+      <header class="fiche-head">
+        <div class="fiche-title-block">
+          <span class="fiche-id">ID {{ d.id }}</span>
+          <h1 class="fiche-name">{{ d.name }}</h1>
+          <div class="tag-row">
+            @for (t of d.types; track t) {
+              <span class="tag tag-type">{{ t }}</span>
+            }
+            @for (l of d.levels; track l) {
+              <span class="tag tag-level">{{ l }}</span>
+            }
+          </div>
+        </div>
+        @if (imageUrl(); as img) {
+          <div class="fiche-visual">
+            <img [src]="img" [alt]="d.name" />
+          </div>
+        }
+        <button
+          type="button"
+          class="btn btn-primary fav-action"
+          [class.is-fav]="favoris.estFavori(d.id)"
+          (click)="toggleFavori(d)"
+        >
+          {{ favoris.estFavori(d.id) ? '★ Retirer des favoris' : '☆ Ajouter aux favoris' }}
+        </button>
+      </header>
+
+      <div class="fiche-body">
+        @if (d.attributes?.length) {
+          <div class="info-block">
+            <h2 class="block-title">Attributs</h2>
+            <p>{{ d.attributes?.join(', ') }}</p>
+          </div>
+        }
+
+        @if (d.descriptions?.length) {
+          <div class="info-block info-block--wide">
+            <h2 class="block-title">Description</h2>
+            <p class="desc-text">{{ d.descriptions?.[0] }}</p>
+          </div>
+        }
+
+        <div class="evo-grid">
+          <div class="info-block">
+            <h2 class="block-title">Évolue depuis</h2>
+            <ul class="evo-list">
+              @for (e of d.priorEvolutions; track e.id) {
+                <li>
+                  <a [routerLink]="['/digimon', e.id]">{{ e.digimon }}</a>
+                  <span class="evo-cond">{{ e.condition }}</span>
+                </li>
+              } @empty {
+                <li class="empty-evo">—</li>
+              }
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h2 class="block-title">Évolue vers</h2>
+            <ul class="evo-list">
+              @for (e of d.nextEvolutions; track e.id) {
+                <li>
+                  <a [routerLink]="['/digimon', e.id]">{{ e.digimon }}</a>
+                  <span class="evo-cond">{{ e.condition }}</span>
+                </li>
+              } @empty {
+                <li class="empty-evo">—</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  }
+</section>

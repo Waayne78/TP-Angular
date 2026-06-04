@@ -1,0 +1,69 @@
+<section class="page-block page-detail">
+  <a routerLink="/" class="back-btn">← Catalogue</a>
+
+  @if (pokemon(); as p) {
+    <article class="fiche">
+      <header class="fiche-head">
+        <div>
+          <span class="page-tag">#{{ p.id | number: '3.0-0' }}</span>
+          <h2 class="fiche-name">{{ p.name }}</h2>
+          <div class="type-row">
+            @for (t of p.types; track t.type.name) {
+              <span class="type-badge" [attr.data-type]="t.type.name">{{ t.type.name }}</span>
+            }
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn btn-fav"
+          [class.is-fav]="favoris.estFavori(p.name)"
+          (click)="favoris.basculer(p.name)"
+        >
+          {{ favoris.estFavori(p.name) ? '★ Favori' : '☆ Ajouter aux favoris' }}
+        </button>
+      </header>
+
+      <div class="fiche-body">
+        <div class="fiche-art">
+          <img
+            [src]="p.sprites.other['official-artwork'].front_default"
+            [alt]="p.name"
+          />
+        </div>
+
+        <div class="fiche-data">
+          <ul class="measures">
+            <li>
+              <span>Taille</span>
+              <strong>{{ p.height / 10 }} m</strong>
+            </li>
+            <li>
+              <span>Poids</span>
+              <strong>{{ p.weight / 10 }} kg</strong>
+            </li>
+          </ul>
+
+          <h3 class="stats-label">Stats de base</h3>
+          <ul class="stats">
+            @for (s of p.stats; track s.stat.name) {
+              <li>
+                <span class="stat-key">{{ s.stat.name }}</span>
+                <div class="stat-track">
+                  <div class="stat-bar" [style.width.%]="s.base_stat / 2.55"></div>
+                </div>
+                <span class="stat-num">{{ s.base_stat }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </article>
+  } @else {
+    <div class="loading-box" role="status">
+      <div class="loading-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p>Chargement de {{ name() }}…</p>
+    </div>
+  }
+</section>

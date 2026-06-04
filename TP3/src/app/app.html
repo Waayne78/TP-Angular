@@ -1,0 +1,41 @@
+<div class="dex-app">
+  <header class="dex-header">
+    <div class="dex-header-inner">
+      <div class="dex-brand">
+        <span class="dex-lens" aria-hidden="true"></span>
+        <div>
+          <p class="dex-label">Génération I</p>
+          <h1 class="dex-title">Pokédex Kanto</h1>
+        </div>
+      </div>
+
+      <nav class="dex-tabs" aria-label="Navigation">
+        <a
+          routerLink="/"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Catalogue
+        </a>
+        <a routerLink="/favoris" routerLinkActive="is-active" class="tab-fav">
+          Favoris
+          @if (favoris.nombre() > 0) {
+            <span class="tab-count">{{ favoris.nombre() }}</span>
+          }
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="dex-body">
+    <main class="dex-main">
+      <div class="dex-screen">
+        <router-outlet />
+      </div>
+    </main>
+    <footer class="dex-footer">
+      API —
+      <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">pokeapi.co</a>
+    </footer>
+  </div>
+</div>
